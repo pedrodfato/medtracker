@@ -19,6 +19,7 @@ import { TodayStrip } from "../components/todayStrip";
 import { TodaySchedule } from "../components/todaySchedule";
 import { HistoryCard } from "../components/historyCard";
 import { TreatmentSummaryDialog } from "../components/treatmentSummaryDialog";
+import { EarlierDoseDialog } from "../components/earlierDoseDialog";
 
 type Stats = {
     currentStreak: number;
@@ -47,6 +48,7 @@ export function Dashboard() {
     const [stats, setStats] = useState<DashboardStats | null>(null);
     const [activeMedicationIndex, setActiveMedicationIndex] = useState(0);
     const [undoTarget, setUndoTarget] = useState<Medication | null>(null);
+    const [earlierDoseTarget, setEarlierDoseTarget] = useState<Medication | null>(null);
     const [isUndoing, setIsUndoing] = useState(false);
     const [isDismissingSummary, setIsDismissingSummary] = useState(false);
     const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -275,6 +277,14 @@ export function Dashboard() {
                                     >
                                         {canTakeMedicationNow(med) ? "Confirmar dose" : "Próxima dose ainda não disponível"}
                                     </Button>
+                                    {canTakeMedicationNow(med) && (
+                                        <button
+                                            onClick={() => setEarlierDoseTarget(med)}
+                                            className="mt-2 w-full text-center text-sm font-medium text-[#5c7d00] underline"
+                                        >
+                                            Tomei em outro horário
+                                        </button>
+                                    )}
                                     {med.lastTakenAt && (
                                         <button
                                             onClick={() => setUndoTarget(med)}
@@ -315,6 +325,18 @@ export function Dashboard() {
                     summary={summaryTarget.treatmentSummary}
                     isDismissing={isDismissingSummary}
                     onDismiss={() => handleDismissSummary(summaryTarget.id)}
+                />
+            )}
+
+            {earlierDoseTarget && (
+                <EarlierDoseDialog
+                    medication={earlierDoseTarget}
+                    onClose={() => setEarlierDoseTarget(null)}
+                    onSaved={() => {
+                        setEarlierDoseTarget(null);
+                        fetchMedications();
+                        fetchStats();
+                    }}
                 />
             )}
 

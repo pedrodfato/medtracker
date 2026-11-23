@@ -6,6 +6,7 @@ import { API_URL } from "../lib/api";
 import { MedicationIcon } from "../components/medicationIcon";
 import { appearanceOf } from "../lib/medicationAppearance";
 import type { Medication } from "../types/medType";
+import { EarlierDoseDialog } from "../components/earlierDoseDialog";
 
 export function Reminder() {
     const location = useLocation();
@@ -13,6 +14,7 @@ export function Reminder() {
     const medication = (location.state as { medication?: Medication } | null)?.medication;
     const [now, setNow] = useState(new Date());
     const [snoozed, setSnoozed] = useState(false);
+    const [pickingTime, setPickingTime] = useState(false);
 
     useEffect(() => {
         const interval = setInterval(() => setNow(new Date()), 1000);
@@ -68,7 +70,17 @@ export function Reminder() {
                 <Button variant="secondary" className="w-full" onClick={handleSnooze} disabled={snoozed}>
                     {snoozed ? "Vou lembrar em 5 min" : "Lembrar em 5 min"}
                 </Button>
+                <button onClick={() => setPickingTime(true)} className="text-sm font-medium text-[#5c7d00] underline">
+                    Tomei em outro horário
+                </button>
             </div>
+            {pickingTime && (
+                <EarlierDoseDialog
+                    medication={medication}
+                    onClose={() => setPickingTime(false)}
+                    onSaved={() => navigate("/dashboard")}
+                />
+            )}
             </GlassCard>
         </main>
     );

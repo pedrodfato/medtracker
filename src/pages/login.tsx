@@ -2,7 +2,7 @@ import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { useState } from "react"
 import { authClient } from "../lib/auth-client"
-import { useNavigate, Link } from "react-router-dom"; // Dica: use Link no lugar de <a>
+import { useNavigate, Link, useLocation } from "react-router-dom"; // Dica: use Link no lugar de <a>
 import pill1 from '../assets/pill-1.webp'
 import { Logo } from '../components/logo'
 import { Button } from '../components/button'
@@ -12,6 +12,7 @@ import { Field } from "../components/field"
 
 export function Login() {
     const navigate = useNavigate();
+    const passwordReset = (useLocation().state as { passwordReset?: boolean } | null)?.passwordReset === true;
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [errorMsg, setErrorMsg] = useState("")
@@ -94,6 +95,7 @@ export function Login() {
                             </Link>
                         </div>
 
+                        {passwordReset && !errorMsg && <p className="text-center text-sm text-[#5c7d00]">Senha alterada. Entre com a nova senha.</p>}
                         {errorMsg && <p className="text-center text-sm text-red-500">{errorMsg}</p>}
                         <Button type="submit" className="mt-2 w-full">
                             Login

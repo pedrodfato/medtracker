@@ -3,6 +3,8 @@ import { PrivateRoute } from './components/PrivateRoute';
 import { Dashboard } from './pages/dashboard';
 import { Login } from './pages/login';
 import { Register } from './pages/register';
+import { ForgotPassword } from './pages/forgotPassword';
+import { ResetPassword } from './pages/resetPassword';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { OnBoarding } from './pages/onBoarding';
 import { MedicationList } from './pages/medicationList';
@@ -28,6 +30,9 @@ function App() {
         <Route path="/" element={<OpenRoute><OnBoarding /></OpenRoute>} />
         <Route path="/login" element={<OpenRoute><Login /></OpenRoute>} />
         <Route path="/register" element={<OpenRoute><Register /></OpenRoute>} />
+        <Route path="/esqueci-senha" element={<OpenRoute><ForgotPassword /></OpenRoute>} />
+        {/* No OpenRoute: a reset link must work even if the browser still has a session. */}
+        <Route path="/redefinir-senha" element={<ResetPassword />} />
         <Route element={<LogadoLayout />}>
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
           <Route path="/list" element={<PrivateRoute><MedicationList /></PrivateRoute>} />

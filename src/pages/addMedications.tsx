@@ -40,6 +40,9 @@ export function AddMedication() {
     const [isLoading, setIsLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
 
+    // Saindo de "Todo dia" (sem fim) para outra frequência, a duração passa a ser obrigatória.
+    const durationRequired = scheduleType !== "fixed" && (!isEditMode || editingMedication?.scheduleType === "fixed");
+
     const toggleDay = (day: number) => {
         setDaysOfWeek((prev) =>
             prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day].sort((a, b) => a - b)
@@ -61,9 +64,10 @@ export function AddMedication() {
             return;
         }
 
-        // Na edição, deixar vazio mantém a duração atual (remédios antigos não têm uma).
-        const parsedDuration = durationDays.trim() === "" ? null : Number(durationDays);
-        if (parsedDuration === null && !isEditMode) {
+        // "Todo dia" é uso contínuo, sem duração. Na edição, deixar vazio mantém a
+        // duração atual (remédios antigos não têm uma).
+        const parsedDuration = scheduleType === "fixed" || durationDays.trim() === "" ? null : Number(durationDays);
+        if (parsedDuration === null && durationRequired) {
             setErrorMsg("Informe por quantos dias você vai tomar o remédio.");
             return;
         }
@@ -191,19 +195,6 @@ export function AddMedication() {
                                     ))}
                                 </div>
                             </div>
-                            <Field label="Por quantos dias?" htmlFor="med-duration" icon={CalendarDays} hint="Conforme a receita. Hoje conta como o dia 1.">
-                                <Input
-                                    id="med-duration"
-                                    required={!isEditMode}
-                                    type="number"
-                                    min={1}
-                                    max={365}
-                                    placeholder="Ex: 10"
-                                    className="pl-11"
-                                    value={durationDays}
-                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDurationDays(e.target.value)}
-                                />
-                            </Field>
                         </div>
 
                         <div className="flex flex-col gap-5 rounded-[20px] bg-white/40 p-5">
@@ -253,10 +244,21 @@ export function AddMedication() {
                                 </Field>
                             )}
 
-                            <div className="mt-auto flex items-center gap-3 rounded-2xl bg-tertiary/70 p-4">
-                                <span className="text-2xl" aria-hidden="true">🤖</span>
-                                <p className="text-sm text-tertiary-foreground">Precisa de ajuda para configurar sua dosagem? Só perguntar!</p>
-                            </div>
+                            {scheduleType !== "fixed" && (
+                                <Field label="Por quantos dias?" htmlFor="med-duration" icon={CalendarDays} hint="Conforme a receita. Hoje conta como o dia 1.">
+                                    <Input
+                                        id="med-duration"
+                                        required={durationRequired}
+                                        type="number"
+                                        min={1}
+                                        max={365}
+                                        placeholder="Ex: 10"
+                                        className="pl-11"
+                                        value={durationDays}
+                                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDurationDays(e.target.value)}
+                                    />
+                                </Field>
+                            )}
                         </div>
                     </div>
 

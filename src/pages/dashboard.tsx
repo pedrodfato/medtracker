@@ -171,9 +171,6 @@ export function Dashboard() {
         }
     };
 
-    const openReminder = () => {
-        if (activeMedication) navigate("/reminder", { state: { medication: activeMedication } });
-    };
 
     const timeUntilNextDose = formatTimeUntilNextDose(activeMedication?.nextDoseAt ?? null);
 
@@ -241,7 +238,7 @@ export function Dashboard() {
                         >
                             {sortedMedications.map((med) => (
                                 <SwiperSlide key={med.id}>
-                                    <button onClick={openReminder} className="mb-4 flex w-full items-center gap-4 text-left">
+                                    <button onClick={() => navigate(`/medication/${med.id}`)} className="mb-4 flex w-full items-center gap-4 text-left">
                                         <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white/80">
                                             <MedicationIcon {...appearanceOf(med)} size={66} />
                                         </div>

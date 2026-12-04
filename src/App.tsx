@@ -11,7 +11,7 @@ import { MedicationList } from './pages/medicationList';
 import { AddMedication } from './pages/addMedications';
 import { OpenRoute } from './components/OpenRoute';
 import { LogadoLayout } from './layouts/loggedLayout';
-import { Reminder } from './pages/reminder';
+import { MedicationDetail } from './pages/medicationDetail';
 import { Progress } from './pages/progress';
 import { Profile } from './pages/profile';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -36,11 +36,11 @@ function App() {
         <Route element={<LogadoLayout />}>
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
           <Route path="/list" element={<PrivateRoute><MedicationList /></PrivateRoute>} />
+          <Route path="/medication/:id" element={<PrivateRoute><MedicationDetail /></PrivateRoute>} />
           <Route path="/add" element={<PrivateRoute><AddMedication /></PrivateRoute>} />
           <Route path="/progress" element={<PrivateRoute><Progress /></PrivateRoute>} />
           <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
         </Route>
-        <Route path="/reminder" element={<PrivateRoute><Reminder /></PrivateRoute>} />
       </Routes>
     </BrowserRouter>
   )

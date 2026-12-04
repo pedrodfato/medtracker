@@ -282,7 +282,8 @@ export function Dashboard() {
                                             Tomei em outro horário
                                         </button>
                                     )}
-                                    {med.lastTakenAt && (
+                                    {/* Only right after confirming: the dose is taken and the next one isn't due yet. */}
+                                    {med.lastTakenAt && !canTakeMedicationNow(med) && (
                                         <button
                                             onClick={() => setUndoTarget(med)}
                                             className="mt-2 w-full text-center text-sm text-gray-500 underline"

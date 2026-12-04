@@ -87,7 +87,7 @@ export function Dashboard() {
     }, []);
 
     const sortedMedications = medications
-        .filter((m) => !m.completed)
+        .filter((m) => !m.completed && !m.pausedAt)
         .sort((a, b) => {
             if (!a.nextDoseAt) return 1;
             if (!b.nextDoseAt) return -1;
@@ -104,7 +104,7 @@ export function Dashboard() {
     const historyId = selectedId ?? (sortedMedications[0]?.id ?? medications[0]?.id ?? null);
     const historyMedication = medications.find((m) => String(m.id) === String(historyId)) ?? null;
 
-    const scheduledToday = medications.filter((m) => !m.completed && (m.today?.expected ?? 0) > 0);
+    const scheduledToday = medications.filter((m) => !m.completed && !m.pausedAt && (m.today?.expected ?? 0) > 0);
     const dosesExpectedToday = scheduledToday.reduce((sum, m) => sum + (m.today?.expected ?? 0), 0);
     const dosesTakenToday = scheduledToday.reduce(
         (sum, m) => sum + Math.min(m.today?.taken ?? 0, m.today?.expected ?? 0),

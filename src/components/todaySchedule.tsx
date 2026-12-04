@@ -25,7 +25,7 @@ type Props = { medications: Medication[]; className?: string };
 
 export function TodaySchedule({ medications, className }: Props) {
     const items = medications
-        .filter((m) => !m.completed && (m.today?.expected ?? 0) > 0)
+        .filter((m) => !m.completed && !m.pausedAt && (m.today?.expected ?? 0) > 0)
         .map((m) => ({ med: m, time: timeOf(m) }))
         .sort((a, b) => a.time.localeCompare(b.time));
 

@@ -49,7 +49,7 @@ export function Progress() {
                 const meds: Medication[] = responseData.data;
                 setMedications(meds);
                 // Same order as the strip: active first, then completed.
-                const first = meds.find((m) => !m.completed) ?? meds[0];
+                const first = meds.find((m) => !m.completed && !m.pausedAt) ?? meds[0];
                 if (first) setSelectedId(first.id);
             } catch (error) {
                 console.error('Error fetching medications:', error);

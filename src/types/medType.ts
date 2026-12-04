@@ -36,6 +36,8 @@ id: string;
     nextDoseAt?: string;
     durationDays?: number | null;
     completed?: boolean;
+    // When the running pause started; null/absent if the medication is active.
+    pausedAt?: string | null;
     treatmentSummary?: TreatmentSummary | null;
     today?: { expected: number; taken: number };
 }

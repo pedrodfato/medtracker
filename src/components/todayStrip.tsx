@@ -22,8 +22,9 @@ function todayStatus(med: Medication): TodayStatus {
 }
 
 export function TodayStrip({ medications, selectedId, onSelect, className }: Props) {
-    const active = medications.filter((m) => !m.completed);
-    const completed = medications.filter((m) => m.completed);
+    const active = medications.filter((m) => !m.completed && !m.pausedAt);
+    // Paused medications sit with the finished ones, faded, until resumed.
+    const completed = medications.filter((m) => m.completed || m.pausedAt);
     const scheduledToday = active.filter((m) => todayStatus(m) !== "off");
     const doneToday = scheduledToday.filter((m) => todayStatus(m) === "done");
 
@@ -59,7 +60,9 @@ export function TodayStrip({ medications, selectedId, onSelect, className }: Pro
                     )}
                 </div>
                 <span className="w-full truncate text-center text-xs text-gray-700">{med.name}</span>
-                {isCompleted ? (
+                {isCompleted && med.pausedAt ? (
+                    <span className="text-[10px] text-gray-500">Pausado</span>
+                ) : isCompleted ? (
                     <span className="text-[10px] text-green-700">Concluído</span>
                 ) : status === "off" ? (
                     <span className="text-[10px] text-gray-400">sem dose hoje</span>
